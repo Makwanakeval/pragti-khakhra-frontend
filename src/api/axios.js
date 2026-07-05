@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'http://127.0.0.1:8000/api/',
+  baseURL: import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api/',
 });
 
 api.interceptors.request.use((config) => {
@@ -12,9 +12,6 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// If a request comes back 401 (token invalid/expired), clear the bad token
-// so future requests go through as a normal logged-out user instead of
-// repeatedly failing.
 api.interceptors.response.use(
   (response) => response,
   (error) => {
